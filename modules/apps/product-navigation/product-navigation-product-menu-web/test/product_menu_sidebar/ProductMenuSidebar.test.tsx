@@ -231,6 +231,22 @@ describe('ProductMenuSidebar', () => {
 		);
 	});
 
+	it('renders the personal menu', () => {
+		renderComponent({
+			personalMenu: {
+				color: 1,
+				isImpersonated: false,
+				itemsURL: 'itemsURL',
+				notificationsCount: 0,
+				showColorSchemeButton: false,
+				userName: 'Test User',
+			},
+		});
+
+		expect(screen.getByTitle('user-profile-menu')).toBeInTheDocument();
+		expect(screen.getByText('Test User')).toBeInTheDocument();
+	});
+
 	describe('with the Page Tree', () => {
 		const PAGE_TREE_DATA = {
 			config: {

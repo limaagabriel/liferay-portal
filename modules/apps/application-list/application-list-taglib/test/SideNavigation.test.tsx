@@ -101,8 +101,9 @@ const ITEMS_WITH_SCOPES: Array<SideNavigationItem> = [
 const renderComponent = ({
 	expandedKeys = ['content', 'workflow'],
 	items = ITEMS,
+	personalMenu,
 	selectedPortletId = 'assets',
-} = {}) =>
+}: Partial<React.ComponentProps<typeof SideNavigation>> = {}) =>
 	render(
 		<SideNavigation
 			canonicalName="sideNavigationCanonicalName"
@@ -112,6 +113,7 @@ const renderComponent = ({
 			items={items}
 			label="Applications"
 			navigationItemsURL="navigationItemsURL"
+			personalMenu={personalMenu}
 			selectedPortletId={selectedPortletId}
 			sidebarStateSessionKey="sidebarStateSessionKey"
 			visible
@@ -694,5 +696,21 @@ describe('SideNavigation', () => {
 		fireEvent.focus(searchInput);
 
 		await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+	});
+
+	it('renders the personal menu', () => {
+		renderComponent({
+			personalMenu: {
+				color: 1,
+				isImpersonated: false,
+				itemsURL: 'itemsURL',
+				notificationsCount: 0,
+				showColorSchemeButton: false,
+				userName: 'Test User',
+			},
+		});
+
+		expect(screen.getByTitle('user-profile-menu')).toBeInTheDocument();
+		expect(screen.getByText('Test User')).toBeInTheDocument();
 	});
 });

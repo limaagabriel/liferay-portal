@@ -22,6 +22,33 @@ const DEFAULT_PROPS = {
 	onOpenChange: () => {},
 };
 
+const PERSONAL_MENU = {
+	color: 3,
+	isImpersonated: false,
+	itemsURL: '/items-url',
+	notificationsCount: 0,
+	showColorSchemeButton: false,
+	userName: 'Test Test',
+};
+
+// The shared Jest setup replaces the global fetch with jest-fetch-mock.
+
+const fetchMock = fetch as unknown as {
+	mockResponseOnce: (body: string) => void;
+};
+
+function mockPersonalMenuItems() {
+	fetchMock.mockResponseOnce(
+		JSON.stringify([
+			{
+				items: [{href: '/my-profile', label: 'My Profile'}],
+				label: 'Test Test',
+				type: 'group',
+			},
+		])
+	);
+}
+
 describe('UnifiedSidebar', () => {
 	it('renders the label', () => {
 		render(<UnifiedSidebar {...DEFAULT_PROPS} />);
@@ -140,6 +167,76 @@ describe('UnifiedSidebar', () => {
 			);
 
 			expect(onOpenChange).not.toHaveBeenCalled();
+		});
+	});
+
+	describe('the personal menu', () => {
+		it('renders its trigger only with the personalMenu prop, outside the body', () => {
+			const children = (
+				<UnifiedSidebar.Body>
+					<p>Panel content</p>
+				</UnifiedSidebar.Body>
+			);
+
+			const {rerender} = render(
+				<UnifiedSidebar {...DEFAULT_PROPS} open>
+					{children}
+				</UnifiedSidebar>
+			);
+
+			expect(
+				screen.queryByRole('button', {name: /x-user-profile/})
+			).not.toBeInTheDocument();
+
+			rerender(
+				<UnifiedSidebar
+					{...DEFAULT_PROPS}
+					open
+					personalMenu={PERSONAL_MENU}
+				>
+					{children}
+				</UnifiedSidebar>
+			);
+
+			const trigger = screen.getByRole('button', {
+				name: /x-user-profile/,
+			});
+
+			expect(trigger).toHaveTextContent('Test Test');
+			expect(trigger.closest('.sidebar-footer')).toBeInTheDocument();
+			expect(
+				screen.getByText('Panel content').closest('.sidebar-body')
+			).not.toContainElement(trigger);
+		});
+
+		it('closes an open menu when the sidebar is no longer open', async () => {
+			mockPersonalMenuItems();
+
+			const {rerender} = render(
+				<UnifiedSidebar
+					{...DEFAULT_PROPS}
+					open
+					personalMenu={PERSONAL_MENU}
+				/>
+			);
+
+			const trigger = screen.getByRole('button', {
+				name: /x-user-profile/,
+			});
+
+			await userEvent.click(trigger);
+
+			expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+			rerender(
+				<UnifiedSidebar
+					{...DEFAULT_PROPS}
+					open={false}
+					personalMenu={PERSONAL_MENU}
+				/>
+			);
+
+			expect(trigger).toHaveAttribute('aria-expanded', 'false');
 		});
 	});
 
