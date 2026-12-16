@@ -10,6 +10,7 @@ import {
 	UnifiedSidebarItem,
 	UnifiedSidebarItemContent,
 	UnifiedSidebarNavigation,
+	UnifiedSidebarPersonalMenuProps,
 	UnifiedSidebarSearchInput,
 	countUnifiedSidebarItems,
 	useUnifiedSidebarAnnouncement,
@@ -62,6 +63,7 @@ type Props = {
 	expandedKeys: Array<string> | null;
 	expandedKeysSessionKey: string;
 	navigationId: string;
+	personalMenu?: UnifiedSidebarPersonalMenuProps;
 	preview: boolean;
 	sections: Array<Section>;
 	showBanner: boolean;
@@ -245,6 +247,7 @@ export default function CMSSidebar({
 	expandedKeys: externalExpandedKeys,
 	expandedKeysSessionKey,
 	navigationId,
+	personalMenu,
 	preview,
 	sections,
 	showBanner,
@@ -426,6 +429,7 @@ export default function CMSSidebar({
 				navigationId={navigationId}
 				onOpenChange={changeVisible}
 				open={preview || visible}
+				personalMenu={preview ? undefined : personalMenu}
 				testId="cmsSidebar"
 			>
 				<UnifiedSidebar.Top>
