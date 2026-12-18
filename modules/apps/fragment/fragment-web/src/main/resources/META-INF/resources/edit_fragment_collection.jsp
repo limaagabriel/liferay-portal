@@ -17,6 +17,9 @@ portletDisplay.setURLBack(fragmentDisplayContext.getRedirect());
 portletDisplay.setURLBackTitle(portletDisplay.getPortletDisplayName());
 
 renderResponse.setTitle((fragmentCollection != null) ? fragmentCollection.getName() : LanguageUtil.get(request, "add-fragment-set"));
+
+request.setAttribute(ProductNavigationControlMenuWebKeys.HIDE_APPLICATIONS_MENU, Boolean.TRUE);
+request.setAttribute(ProductNavigationControlMenuWebKeys.HIDE_NAVIGATION_SIDEBAR, Boolean.TRUE);
 %>
 
 <portlet:actionURL name="/fragment/edit_fragment_collection" var="editFragmentCollectionURL">

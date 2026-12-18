@@ -36,6 +36,9 @@ if (ddmTemplate != null) {
 else {
 	renderResponse.setTitle(LanguageUtil.format(request, "add-x", HtmlUtil.escape(editDDMTemplateDisplayContext.getTemplateTypeLabel())));
 }
+
+request.setAttribute(ProductNavigationControlMenuWebKeys.HIDE_APPLICATIONS_MENU, Boolean.TRUE);
+request.setAttribute(ProductNavigationControlMenuWebKeys.HIDE_NAVIGATION_SIDEBAR, Boolean.TRUE);
 %>
 
 <aui:form action="<%= editDDMTemplateDisplayContext.getUpdateDDMTemplateURL() %>" enctype="multipart/form-data" method="post" name="fm">

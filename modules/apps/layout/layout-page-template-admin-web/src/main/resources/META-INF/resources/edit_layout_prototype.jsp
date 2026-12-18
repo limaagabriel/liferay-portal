@@ -35,6 +35,9 @@ portletDisplay.setURLBack(redirect);
 portletDisplay.setURLBackTitle(ParamUtil.getString(request, "backURLTitle"));
 
 renderResponse.setTitle(layoutPrototype.isNew() ? LanguageUtil.get(request, "new-page-template") : layoutPrototype.getName(locale));
+
+request.setAttribute(ProductNavigationControlMenuWebKeys.HIDE_APPLICATIONS_MENU, Boolean.TRUE);
+request.setAttribute(ProductNavigationControlMenuWebKeys.HIDE_NAVIGATION_SIDEBAR, Boolean.TRUE);
 %>
 
 <liferay-util:include page="/merge_alert.jsp" servletContext="<%= application %>" />

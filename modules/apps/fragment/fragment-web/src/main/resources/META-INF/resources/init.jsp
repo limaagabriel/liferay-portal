@@ -71,7 +71,8 @@ page import="com.liferay.portal.kernel.util.HtmlUtil" %><%@
 page import="com.liferay.portal.kernel.util.ListUtil" %><%@
 page import="com.liferay.portal.kernel.util.MapUtil" %><%@
 page import="com.liferay.portal.kernel.util.ParamUtil" %><%@
-page import="com.liferay.portal.kernel.util.StringUtil" %>
+page import="com.liferay.portal.kernel.util.StringUtil" %><%@
+page import="com.liferay.product.navigation.control.menu.constants.ProductNavigationControlMenuWebKeys" %>
 
 <%@ page import="java.util.Collections" %><%@
 page import="java.util.List" %><%@
