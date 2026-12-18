@@ -516,11 +516,11 @@ test(
 );
 
 test(
-	'Load more button is working while editing a page',
+	'Load more button is working',
 	{
 		tag: ['@LPS-90363', '@LPS-168856'],
 	},
-	async ({apiHelpers, page, pageEditorPage, pageTreePage, site}) => {
+	async ({apiHelpers, page, pageTreePage, site}) => {
 
 		// Add a content page
 
@@ -542,13 +542,9 @@ test(
 			});
 		}
 
-		// Go to edit a content page
+		// Go to the published page
 
-		await pageEditorPage.goto(layout, site.friendlyUrlPath);
-
-		// Make sure the sidebars have loaded
-
-		await page.getByLabel('Components', {exact: true}).waitFor();
+		await page.goto(`/web${site.friendlyUrlPath}${layout.friendlyUrlPath}`);
 
 		// Open the Product Menu
 

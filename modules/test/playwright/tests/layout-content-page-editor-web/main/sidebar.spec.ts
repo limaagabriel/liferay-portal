@@ -25,7 +25,7 @@ import {expandSection} from '../../../utils/expandSection';
 import getRandomString from '../../../utils/getRandomString';
 import {hoverAndExpectToBeVisible} from '../../../utils/hoverAndExpectToBeVisible';
 import {performLogout, performUserSwitch} from '../../../utils/performLogin';
-import {closeProductMenu, openProductMenu} from '../../../utils/productMenu';
+import {expectNavigationMenusToBeHidden} from '../../../utils/productMenu';
 import getBasicWebContentStructureId from '../../../utils/structured-content/getBasicWebContentStructureId';
 import {waitForAlert} from '../../../utils/waitForAlert';
 import {journalPagesTest} from '../../journal-web/main/fixtures/journalPagesTest';
@@ -144,7 +144,7 @@ test('Renders sidebars visible at desktop size and sidebars not visible at small
 test(
 	'Keeps the sidebar hidden after switching panels and closing it',
 	{
-		tag: '@LPD-104398',
+		tag: ['@LPD-104398', '@LPD-118570'],
 	},
 	async ({apiHelpers, page, pageEditorPage, site}) => {
 
@@ -163,6 +163,8 @@ test(
 
 		await expect(page.getByLabel('Browser Panel')).toBeVisible();
 
+		await expectNavigationMenusToBeHidden(page);
+
 		// Closing it must leave the panel hidden, so that its controls stay out
 		// of the tab order and out of the accessibility tree
 
@@ -173,49 +175,6 @@ test(
 		});
 	}
 );
-
-test('Checks if sidebars are open or closed depending on Product Menu', async ({
-	apiHelpers,
-	page,
-	pageEditorPage,
-	site,
-}) => {
-	await page.goto('/');
-
-	// Create content page and go to edit mode
-
-	const layout = await apiHelpers.headlessDelivery.createSitePage({
-		siteId: site.id,
-		title: getRandomString(),
-	});
-
-	await pageEditorPage.goto(layout, site.friendlyUrlPath);
-
-	// Check panels are visible
-
-	const panel = page.getByLabel('Components Panel');
-	const configurationPanel = page.getByLabel('Configuration Panel', {
-		exact: true,
-	});
-
-	// Check if sidebars are not visible when Product Menu is open
-
-	await panel.waitFor({state: 'visible'});
-
-	await openProductMenu(page);
-
-	await expect(panel).not.toBeVisible();
-
-	await expect(configurationPanel).not.toBeVisible();
-
-	// Check if sidebars are visible when Product Menu is closed
-
-	await closeProductMenu(page);
-
-	await expect(panel).toBeVisible();
-
-	await expect(configurationPanel).toBeVisible();
-});
 
 test(
 	'Check that the sidebar works in Arabic language',
