@@ -14,7 +14,7 @@ SideNavigationDisplayContext sideNavigationDisplayContext = new SideNavigationDi
 <div class="cadmin side-navigation-container c-slideout-container<%= sideNavigationDisplayContext.isVisible() ? " c-slideout-push-start" : "" %>" id="com_liferay_application_list_taglib_side_navigation_container">
 	<div class="c-slideout c-slideout-fixed c-slideout-height-full c-slideout-push c-slideout-start<%= sideNavigationDisplayContext.isVisible() ? " c-slideout-shown" : "" %>">
 		<section class="skeleton sidebar sidebar-light<%= sideNavigationDisplayContext.isVisible() ? " c-slideout-show" : "" %>" data-qa-id="sideNavigation" data-testid="sideNavigation">
-			<svg class="side-navigation-skeleton" viewBox="0 0 280 640">
+			<svg class="unified-sidebar-skeleton" viewBox="0 0 280 640">
 				<use href="<%= String.format("%s/skeletons/unified_sidebar.svg#%s", themeDisplay.getPathThemeImages(), sideNavigationDisplayContext.getSkeletonId()) %>" />
 			</svg>
 		</section>

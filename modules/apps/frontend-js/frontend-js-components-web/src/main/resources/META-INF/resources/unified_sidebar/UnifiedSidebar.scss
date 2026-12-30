@@ -138,11 +138,6 @@ html#{$cadmin-selector} {
 
 		.unified-sidebar-results-skeleton {
 			@include unified-sidebar-shimmer;
-
-			svg {
-				color: $cadmin-secondary-l3;
-				width: 100%;
-			}
 		}
 
 		.unified-sidebar-scroll {

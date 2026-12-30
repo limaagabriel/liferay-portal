@@ -57,12 +57,6 @@ html#{$cadmin-selector} {
 			background-color: $cadmin-light-l1;
 			border-right: 1px solid $cadmin-c-divider-color;
 			box-shadow: none;
-
-			.product-menu-sidebar-skeleton {
-				color: $cadmin-secondary-l3;
-				flex-shrink: 0;
-				width: 100%;
-			}
 		}
 
 		.c-slideout:has(> .skeleton) {

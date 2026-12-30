@@ -15,7 +15,7 @@ ProductMenuSidebarDisplayContext productMenuSidebarDisplayContext = new ProductM
 	<c:if test="<%= productMenuSidebarDisplayContext.isVisible() %>">
 		<div class="c-slideout c-slideout-fixed c-slideout-height-full c-slideout-start">
 			<section class="c-slideout-show sidebar sidebar-light skeleton" data-qa-id="sideNavigation" data-testid="sideNavigation">
-				<svg class="product-menu-sidebar-skeleton" viewBox="0 0 280 640">
+				<svg class="unified-sidebar-skeleton" viewBox="0 0 280 640">
 					<use href="<%= String.format("%s/skeletons/unified_sidebar.svg#%s", themeDisplay.getPathThemeImages(), productMenuSidebarDisplayContext.getSkeletonId()) %>" />
 				</svg>
 			</section>

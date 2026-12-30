@@ -139,12 +139,6 @@ html:not(#__):not(#___) .cms-sidebar-container {
 			}
 		}
 	}
-
-	.cms-sidebar-skeleton-image {
-		color: var(--cadmin-secondary-l3);
-		flex-shrink: 0;
-		width: 100%;
-	}
 }
 
 @include media-breakpoint-up(lg) {

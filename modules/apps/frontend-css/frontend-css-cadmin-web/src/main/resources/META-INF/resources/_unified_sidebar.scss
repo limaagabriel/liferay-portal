@@ -6,6 +6,12 @@
 }
 
 html#{$cadmin-selector} {
+	.cadmin .unified-sidebar-skeleton {
+		color: $cadmin-secondary-l3;
+		flex-shrink: 0;
+		width: 100%;
+	}
+
 	.unified-sidebar-toggler {
 		align-items: center;
 		display: flex;
