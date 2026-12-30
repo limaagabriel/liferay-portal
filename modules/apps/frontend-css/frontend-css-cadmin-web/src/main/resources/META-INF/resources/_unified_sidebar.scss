@@ -12,6 +12,10 @@ html#{$cadmin-selector} {
 		width: 100%;
 	}
 
+	.cadmin .c-slideout > .skeleton > .unified-sidebar-skeleton {
+		margin-top: var(--control-menu-top);
+	}
+
 	.unified-sidebar-toggler {
 		align-items: center;
 		display: flex;
