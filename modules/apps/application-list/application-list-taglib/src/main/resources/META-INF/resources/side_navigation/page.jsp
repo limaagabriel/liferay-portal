@@ -15,7 +15,7 @@ SideNavigationDisplayContext sideNavigationDisplayContext = new SideNavigationDi
 	<div class="c-slideout c-slideout-fixed c-slideout-height-full c-slideout-push c-slideout-start<%= sideNavigationDisplayContext.isVisible() ? " c-slideout-shown" : "" %>">
 		<section class="skeleton sidebar sidebar-light<%= sideNavigationDisplayContext.isVisible() ? " c-slideout-show" : "" %>" data-qa-id="sideNavigation" data-testid="sideNavigation">
 			<svg class="side-navigation-skeleton" viewBox="0 0 280 640">
-				<use href="<%= String.format("%s/skeletons/unified_sidebar.svg#unified-sidebar", themeDisplay.getPathThemeImages()) %>" />
+				<use href="<%= String.format("%s/skeletons/unified_sidebar.svg#%s", themeDisplay.getPathThemeImages(), sideNavigationDisplayContext.getSkeletonId()) %>" />
 			</svg>
 		</section>
 	</div>
