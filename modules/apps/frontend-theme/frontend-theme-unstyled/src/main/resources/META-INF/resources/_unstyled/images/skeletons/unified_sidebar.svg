@@ -111,4 +111,29 @@
 		<rect fill="currentColor" fill-opacity="0.32" height="14" rx="4" width="14" x="16" y="581" />
 		<rect fill="currentColor" fill-opacity="0.32" height="14" rx="4" width="80" x="38" y="581" />
 	</symbol>
+	<symbol fill="none" id="unified-sidebar-site-staging" viewBox="0 0 280 640">
+		<rect fill="currentColor" height="18" rx="4" width="140" x="56" y="19" />
+		<rect fill="currentColor" height="30" rx="4" width="256" x="12" y="56" />
+		<rect fill="currentColor" height="40" rx="4" width="256" x="12" y="102" />
+		<rect fill="currentColor" height="14" rx="4" width="14" x="16" y="179" />
+		<rect fill="currentColor" height="14" rx="4" width="40" x="38" y="179" />
+		<rect fill="currentColor" height="14" rx="4" width="14" x="16" y="223" />
+		<rect fill="currentColor" height="14" rx="4" width="64" x="38" y="223" />
+		<rect fill="currentColor" height="12" rx="4" width="48" x="16" y="272" />
+		<path d="M241 276L245 280L249 276" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+		<rect fill="currentColor" height="14" rx="4" width="14" x="16" y="315" />
+		<rect fill="currentColor" height="14" rx="4" width="76" x="38" y="315" />
+		<rect fill="currentColor" fill-opacity="0.97" height="14" rx="4" width="14" x="16" y="359" />
+		<rect fill="currentColor" fill-opacity="0.97" height="14" rx="4" width="68" x="38" y="359" />
+		<rect fill="currentColor" fill-opacity="0.86" height="14" rx="4" width="14" x="16" y="403" />
+		<rect fill="currentColor" fill-opacity="0.86" height="14" rx="4" width="66" x="38" y="403" />
+		<rect fill="currentColor" fill-opacity="0.76" height="14" rx="4" width="14" x="16" y="447" />
+		<rect fill="currentColor" fill-opacity="0.76" height="14" rx="4" width="104" x="38" y="447" />
+		<rect fill="currentColor" fill-opacity="0.64" height="12" rx="4" width="82" x="16" y="496" />
+		<path d="M241 500L245 504L249 500" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.64" stroke-width="1.5" />
+		<rect fill="currentColor" fill-opacity="0.54" height="14" rx="4" width="14" x="16" y="539" />
+		<rect fill="currentColor" fill-opacity="0.54" height="14" rx="4" width="40" x="38" y="539" />
+		<rect fill="currentColor" fill-opacity="0.43" height="14" rx="4" width="14" x="16" y="583" />
+		<rect fill="currentColor" fill-opacity="0.43" height="14" rx="4" width="128" x="38" y="583" />
+	</symbol>
 </svg>

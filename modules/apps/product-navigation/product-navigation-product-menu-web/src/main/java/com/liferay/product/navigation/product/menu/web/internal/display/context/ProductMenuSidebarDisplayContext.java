@@ -156,6 +156,15 @@ public class ProductMenuSidebarDisplayContext {
 			return "unified-sidebar-page-tree";
 		}
 
+		ProductMenuSidebarStagingDisplayContext
+			productMenuSidebarStagingDisplayContext =
+				new ProductMenuSidebarStagingDisplayContext(
+					_httpServletRequest);
+
+		if (productMenuSidebarStagingDisplayContext.isVisible()) {
+			return "unified-sidebar-site-staging";
+		}
+
 		return "unified-sidebar-site";
 	}
 

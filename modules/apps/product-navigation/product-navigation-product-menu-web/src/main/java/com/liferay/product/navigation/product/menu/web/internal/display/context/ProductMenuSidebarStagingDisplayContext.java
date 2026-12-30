@@ -46,13 +46,11 @@ public class ProductMenuSidebarStagingDisplayContext {
 	}
 
 	public Map<String, Object> getProps() throws PortalException {
-		Group group = _themeDisplay.getScopeGroup();
-
-		if ((group == null) || (!group.isStaged() && !group.isStagingGroup()) ||
-			!_hasStagingPermission(group)) {
-
+		if (!isVisible()) {
 			return null;
 		}
+
+		Group group = _themeDisplay.getScopeGroup();
 
 		return HashMapBuilder.<String, Object>put(
 			"current",
@@ -81,6 +79,18 @@ public class ProductMenuSidebarStagingDisplayContext {
 		).put(
 			"stagingURL", () -> _getStagingGroupURL(group)
 		).build();
+	}
+
+	public boolean isVisible() throws PortalException {
+		Group group = _themeDisplay.getScopeGroup();
+
+		if ((group == null) || (!group.isStaged() && !group.isStagingGroup()) ||
+			!_hasStagingPermission(group)) {
+
+			return false;
+		}
+
+		return true;
 	}
 
 	private String _getLiveGroupURL(Group group) throws PortalException {
