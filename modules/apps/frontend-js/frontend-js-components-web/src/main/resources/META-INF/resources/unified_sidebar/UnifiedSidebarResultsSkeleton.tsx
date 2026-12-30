@@ -12,11 +12,11 @@ function UnifiedSidebarResultsSkeleton() {
 			className="unified-sidebar-results-skeleton"
 			role="progressbar"
 		>
-			<svg viewBox="0 120 320 530">
+			<svg viewBox="0 120 280 520">
 				<use
-					height="650"
-					href={`${Liferay.ThemeDisplay.getPathThemeImages()}/skeletons/homes_side_navigation.svg#homes-side-navigation`}
-					width="320"
+					height="640"
+					href={`${Liferay.ThemeDisplay.getPathThemeImages()}/skeletons/unified_sidebar.svg#unified-sidebar`}
+					width="280"
 				/>
 			</svg>
 		</div>
