@@ -6,6 +6,10 @@
 }
 
 html#{$cadmin-selector} {
+	&[dir='rtl'] .cadmin .unified-sidebar-skeleton {
+		transform: scaleX(-1);
+	}
+
 	.cadmin .unified-sidebar-skeleton {
 		color: $cadmin-secondary-l3;
 		flex-shrink: 0;
