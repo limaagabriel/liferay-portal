@@ -139,4 +139,60 @@ public class ProductMenuSidebarStagingDisplayContextTest {
 		}
 	}
 
+	@Test
+	public void testIsVisible() throws Exception {
+		HttpServletRequest httpServletRequest = Mockito.mock(
+			HttpServletRequest.class);
+
+		ThemeDisplay themeDisplay = new ThemeDisplay();
+
+		Group group = Mockito.mock(Group.class);
+
+		Mockito.when(
+			group.isStagingGroup()
+		).thenReturn(
+			true
+		);
+
+		ReflectionTestUtil.setFieldValue(themeDisplay, "_scopeGroup", group);
+
+		Mockito.when(
+			httpServletRequest.getAttribute(WebKeys.THEME_DISPLAY)
+		).thenReturn(
+			themeDisplay
+		);
+
+		try (MockedStatic<GroupPermissionUtil> groupPermissionUtilMockedStatic =
+				Mockito.mockStatic(GroupPermissionUtil.class)) {
+
+			ProductMenuSidebarStagingDisplayContext
+				productMenuSidebarStagingDisplayContext =
+					new ProductMenuSidebarStagingDisplayContext(
+						httpServletRequest);
+
+			Assert.assertFalse(
+				productMenuSidebarStagingDisplayContext.isVisible());
+
+			groupPermissionUtilMockedStatic.when(
+				() -> GroupPermissionUtil.contains(
+					themeDisplay.getPermissionChecker(), group,
+					ActionKeys.MANAGE_STAGING)
+			).thenReturn(
+				true
+			);
+
+			Assert.assertTrue(
+				productMenuSidebarStagingDisplayContext.isVisible());
+
+			Mockito.when(
+				group.isStagingGroup()
+			).thenReturn(
+				false
+			);
+
+			Assert.assertFalse(
+				productMenuSidebarStagingDisplayContext.isVisible());
+		}
+	}
+
 }

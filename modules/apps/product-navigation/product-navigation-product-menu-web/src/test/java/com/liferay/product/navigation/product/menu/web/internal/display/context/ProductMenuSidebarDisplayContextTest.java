@@ -19,15 +19,18 @@ import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.Layout;
 import com.liferay.portal.kernel.model.LayoutConstants;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.permission.ActionKeys;
 import com.liferay.portal.kernel.security.permission.PermissionChecker;
 import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.service.permission.GroupPermissionUtil;
 import com.liferay.portal.kernel.test.ReflectionTestUtil;
 import com.liferay.portal.kernel.test.util.RandomTestUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.SessionClicks;
+import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.test.rule.LiferayUnitTestRule;
 
 import jakarta.portlet.PortletURL;
@@ -421,6 +424,87 @@ public class ProductMenuSidebarDisplayContextTest {
 			);
 
 			Assert.assertEquals("home", _getSelectedPortletId());
+		}
+	}
+
+	@Test
+	public void testGetSkeletonId() throws Exception {
+		Mockito.when(
+			_httpServletRequest.getAttribute(WebKeys.THEME_DISPLAY)
+		).thenReturn(
+			_themeDisplay
+		);
+
+		long scopeGroupId = RandomTestUtil.randomLong();
+
+		ReflectionTestUtil.setFieldValue(
+			_themeDisplay, "_scopeGroupId", scopeGroupId);
+
+		try (MockedStatic<GroupPermissionUtil> groupPermissionUtilMockedStatic =
+				Mockito.mockStatic(GroupPermissionUtil.class);
+			MockedStatic<SessionClicks> sessionClicksMockedStatic =
+				Mockito.mockStatic(SessionClicks.class)) {
+
+			sessionClicksMockedStatic.when(
+				() -> SessionClicks.get(
+					Mockito.any(HttpServletRequest.class), Mockito.anyString(),
+					Mockito.eq(StringPool.BLANK))
+			).thenReturn(
+				String.valueOf(scopeGroupId)
+			);
+
+			Assert.assertEquals(
+				"unified-sidebar-site",
+				_productMenuSidebarDisplayContext.getSkeletonId());
+
+			ReflectionTestUtil.setFieldValue(
+				_productMenuSidebarDisplayContext, "_showPageTree", true);
+
+			Assert.assertEquals(
+				"unified-sidebar-page-tree",
+				_productMenuSidebarDisplayContext.getSkeletonId());
+
+			sessionClicksMockedStatic.when(
+				() -> SessionClicks.get(
+					Mockito.any(HttpServletRequest.class), Mockito.anyString(),
+					Mockito.eq(StringPool.BLANK))
+			).thenReturn(
+				StringPool.BLANK
+			);
+
+			Assert.assertEquals(
+				"unified-sidebar-site",
+				_productMenuSidebarDisplayContext.getSkeletonId());
+
+			Mockito.when(
+				_group.isStagingGroup()
+			).thenReturn(
+				true
+			);
+
+			groupPermissionUtilMockedStatic.when(
+				() -> GroupPermissionUtil.contains(
+					_themeDisplay.getPermissionChecker(), _group,
+					ActionKeys.MANAGE_STAGING)
+			).thenReturn(
+				true
+			);
+
+			Assert.assertEquals(
+				"unified-sidebar-site-staging",
+				_productMenuSidebarDisplayContext.getSkeletonId());
+
+			sessionClicksMockedStatic.when(
+				() -> SessionClicks.get(
+					Mockito.any(HttpServletRequest.class), Mockito.anyString(),
+					Mockito.eq(StringPool.BLANK))
+			).thenReturn(
+				String.valueOf(scopeGroupId)
+			);
+
+			Assert.assertEquals(
+				"unified-sidebar-page-tree",
+				_productMenuSidebarDisplayContext.getSkeletonId());
 		}
 	}
 

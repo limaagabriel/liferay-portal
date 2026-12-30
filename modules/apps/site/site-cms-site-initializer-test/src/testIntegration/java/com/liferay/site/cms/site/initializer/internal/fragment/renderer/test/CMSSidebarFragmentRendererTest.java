@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.permission.PermissionThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalService;
 import com.liferay.portal.kernel.service.GroupLocalService;
+import com.liferay.portal.kernel.test.TestInfo;
 import com.liferay.portal.kernel.test.rule.AggregateTestRule;
 import com.liferay.portal.kernel.test.rule.DeleteAfterTestRun;
 import com.liferay.portal.kernel.test.util.GroupTestUtil;
@@ -92,6 +93,7 @@ public class CMSSidebarFragmentRendererTest {
 
 	@FeatureFlag("LPD-88120")
 	@Test
+	@TestInfo("LPD-120342")
 	public void testRender() throws Exception {
 		LayoutPageTemplateEntry layoutPageTemplateEntry =
 			_layoutPageTemplateEntryLocalService.fetchLayoutPageTemplateEntry(
@@ -110,6 +112,9 @@ public class CMSSidebarFragmentRendererTest {
 		String content = _render(
 			FragmentEntryLinkConstants.VIEW, mockHttpServletRequest);
 
+		Assert.assertTrue(
+			content.contains(
+				"/skeletons/unified_sidebar.svg#unified-sidebar\""));
 		Assert.assertTrue(content.contains("cms-sidebar-container"));
 		Assert.assertTrue(content.contains("cms-sidebar-skeleton"));
 
